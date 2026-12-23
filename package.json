@@ -1,0 +1,14 @@
+{
+  "name": "@cyberpapayas/graphics",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Biblioteca y laboratorio de recursos gráficos de CyberPapayas.",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "explore": "node scripts/build.mjs --explore",
+    "test": "node --test",
+    "validate": "beans check && npm test && npm run build && git diff --check"
+  }
+}

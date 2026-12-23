@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ondas-01",
+    "title": "Cruce de señales",
+    "concepts": ["wifi", "interferencia", "señal"],
+    "status": "review",
+    "waves": { "lines": 25, "amplitude": 62, "cycles": 1, "spread": 120, "twist": 1, "phase": 0 }
+  },
+  {
+    "id": "ondas-02",
+    "title": "Frecuencia compartida",
+    "concepts": ["transmisión", "radio", "ritmo"],
+    "status": "review",
+    "waves": { "lines": 15, "amplitude": 86, "cycles": 2, "spread": 78, "twist": 0, "phase": 0.9 }
+  },
+  {
+    "id": "relevo",
+    "title": "Red de apoyo",
+    "concepts": ["comunidad", "cuidado colectivo", "señal"],
+    "status": "review",
+    "source": "relevo.svg"
+  },
+  {
+    "id": "ondas-03",
+    "title": "Deriva",
+    "concepts": ["flujo", "trayectoria", "datos"],
+    "status": "review",
+    "waves": { "lines": 22, "amplitude": 119, "cycles": 0.75, "spread": 67, "twist": 0.5, "phase": 1.6 }
+  },
+  {
+    "id": "ondas-04",
+    "title": "Doble enlace",
+    "concepts": ["red", "conexión", "wifi"],
+    "status": "review",
+    "waves": { "lines": 18, "amplitude": 20, "cycles": 1.5, "spread": 158, "twist": 2, "phase": 0 }
+  },
+  {
+    "id": "ondas-05",
+    "title": "Eco de retorno",
+    "concepts": ["propagación", "eco", "radio"],
+    "status": "review",
+    "waves": { "lines": 12, "amplitude": 72, "cycles": 2.5, "spread": 92, "twist": 3, "phase": 1.2 }
+  }
+]

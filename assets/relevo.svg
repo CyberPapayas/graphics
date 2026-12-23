@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-labelledby="title desc">
+  <title id="title">Red de apoyo</title>
+  <desc id="desc">Tres personas enlazadas por ondas que se propagan desde el centro.</desc>
+  <g stroke="currentColor" stroke-width="4" fill="none">
+    <path d="M38 244 A112 112 0 0 1 262 244 A98 98 0 0 0 458 244 A112 112 0 0 1 682 244"/>
+    <path d="M53 244 A97 97 0 0 1 247 244 A113 113 0 0 0 473 244 A97 97 0 0 1 667 244"/>
+    <path d="M68 244 A82 82 0 0 1 232 244 A128 128 0 0 0 488 244 A82 82 0 0 1 652 244"/>
+    <path d="M83 244 A67 67 0 0 1 217 244 A143 143 0 0 0 503 244 A67 67 0 0 1 637 244"/>
+    <path d="M98 244 A52 52 0 0 1 202 244 A158 158 0 0 0 518 244 A52 52 0 0 1 622 244"/>
+    <path d="M273 95 Q360 10 447 95 M289 111 Q360 42 431 111 M305 127 Q360 74 415 127 M321 143 Q360 106 399 143"/>
+    <path stroke-width="11" d="M77 361a73 73 0 0 1 146 0 M287 299a73 73 0 0 1 146 0 M497 361a73 73 0 0 1 146 0"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="150" cy="244" r="29"/>
+    <circle cx="360" cy="182" r="29"/>
+    <circle cx="570" cy="244" r="29"/>
+  </g>
+</svg>

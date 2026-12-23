@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supergráficos · CyberPapayas</title>
+<style>
+  @font-face { font-family:Space; src:url(SpaceGrotesk-Variable.ttf); font-weight:300 700 }
+  @font-face { font-family:Plex; src:url(IBMPlexMono-Regular.ttf) }
+  * { box-sizing:border-box }
+  body { margin:0; font:16px/1.4 Space,sans-serif; background:var(--white); color:var(--ink) }
+  header { background:var(--ink); color:var(--white) }
+  .shell { width:min(92%,1440px); margin:auto }
+  .row { display:flex; align-items:center; flex-wrap:wrap; gap:12px; justify-content:space-between }
+  header .row { padding-block:18px }
+  .mono,button,select,summary,a { font:400 13px/1.45 Plex,monospace }
+  .mono { text-transform:uppercase; letter-spacing:.04em }
+  header span { color:var(--orange) }
+  h1 { margin:0; font-size:clamp(36px,7vw,88px); line-height:1; letter-spacing:-.065em }
+  .heading { padding-block:32px 22px; align-items:end }
+  .tools { border-block:2px solid; padding-block:12px; margin-bottom:26px }
+  .tools>div { display:flex; gap:8px; flex-wrap:wrap }
+  input,button,select { color:inherit; background:transparent; border:1px solid; padding:10px 12px; min-height:44px; border-radius:0 }
+  input { font:inherit; width:min(100%,340px) }
+  button,select,summary { cursor:pointer }
+  button[aria-pressed=true] { color:var(--white); background:var(--ink); border-color:var(--ink) }
+  button::before { content:''; display:inline-block; width:11px; height:11px; background:var(--swatch); border:1px solid currentColor; margin-right:7px; vertical-align:-1px }
+  :focus-visible { outline:3px double currentColor; outline-offset:3px }
+  #grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,325px),1fr)); gap:36px 22px; align-items:start }
+  article { min-width:0 }
+  .preview { display:block; background:var(--paper); border:1px solid var(--ink) }
+  .preview img { display:block; aspect-ratio:3/2; width:100%; object-fit:contain }
+  .meta { margin-top:12px; font-size:11px }
+  h2 { font-size:26px; line-height:1.15; margin:7px 0; letter-spacing:-.045em }
+  p { margin:0 0 14px }
+  a { color:inherit; text-underline-offset:3px }
+  .files { border-top:1px solid }
+  .files a,summary { padding:12px 0; display:inline-block }
+  .files a { margin-right:16px }
+  summary { text-decoration:underline; text-underline-offset:3px }
+  summary::before { content:'+ ' }
+  details[open] summary::before { content:'− ' }
+  details { text-align:right; min-width:0 }
+  pre { margin:0; padding:12px; border:1px solid; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; font:13px Plex,monospace }
+  .files>div { float:left }
+  footer { border-top:2px solid; margin-top:40px; padding:16px 0 }
+  [hidden] { display:none }
+</style>
+<header><div class="shell row"><img width="176" src="imagotipo-dark.svg" alt="CyberPapayas"><span class="mono" id="section"></span></div></header>
+<main class="shell">
+  <div class="heading row"><h1>Supergráficos</h1><span class="mono" id="count" role="status"></span></div>
+  <div class="tools row">
+    <input type="search" aria-label="Buscar por nombre, concepto o ID" placeholder="Buscar por concepto o ID…">
+    <select aria-label="Filtrar por estado">
+      <option value="">Todos los estados</option><option value="review">En revisión</option><option value="approved">Aprobados</option>
+    </select>
+    <div id="modes" role="group" aria-label="Modo de color"></div>
+  </div>
+  <div id="grid"></div>
+  <p id="empty" hidden>Sin resultados. Prueba otro concepto o cambia el estado.</p>
+  <footer class="row"><span id="version" class="mono"></span><a href="catalog.json">Catálogo JSON</a></footer>
+</main>
+<template>
+  <article>
+    <a class="preview" target="_blank" rel="noopener"><img loading="lazy" alt=""></a>
+    <div class="row meta mono"><span></span><span></span></div>
+    <h2></h2><p></p>
+    <div class="files">
+      <div><a target="_blank" rel="noopener">SVG ↗</a><a target="_blank" rel="noopener">PNG ↗</a></div>
+      <details><summary>Ficha</summary><pre></pre></details>
+    </div>
+  </article>
+</template>
+<script>
+  const { brand, palette, items, collection } = /*CATALOG*/;
+  const $ = selector => document.querySelector(selector);
+  const style = document.documentElement.style;
+  style.setProperty('--white', palette.light.background);
+  style.setProperty('--ink', palette.light.ink);
+  style.setProperty('--orange', palette.papaya.background);
+  $('#section').textContent = collection === 'lab' ? 'Laboratorio / Ondas' : 'Biblioteca gráfica';
+  $('#version').textContent = `CyberPapayas / Brand ${brand}`;
+  const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  const cards = items.map((item, i) => {
+    const card = $('template').content.firstElementChild.cloneNode(true);
+    const type = item.source ? 'Manual' : 'Ondas';
+    card.querySelector('.meta span').textContent = `${item.id} / ${type}`;
+    card.querySelector('.meta span:last-child').textContent = item.status === 'approved' ? 'Aprobado' : 'En revisión';
+    card.querySelector('h2').textContent = item.title;
+    card.querySelector('p').textContent = item.concepts.join(' · ');
+    card.querySelector('pre').textContent = JSON.stringify(item, null, 2);
+    card.querySelector('.preview').setAttribute('aria-label', `Ampliar ${item.title}`);
+    if (i < 6) card.querySelector('img').loading = 'eager';
+    $('#grid').append(card);
+    const keywords = normalize([item.id, type, item.title, ...item.concepts].join(' '));
+    return { card, item, keywords };
+  });
+  function filter() {
+    const query = normalize($('input').value).trim().split(/\s+/);
+    const status = $('select').value;
+    let shown = 0;
+    for (const {card, item, keywords} of cards) {
+      card.hidden = (status && status !== item.status) || !query.every(word => keywords.includes(word));
+      if (!card.hidden) shown++;
+    }
+    $('#count').textContent = `${shown} / ${items.length} recursos`;
+    $('#empty').hidden = shown > 0;
+  }
+  function choose(mode) {
+    style.setProperty('--paper', palette[mode].background);
+    for (const button of document.querySelectorAll('button')) button.setAttribute('aria-pressed', button.value === mode);
+    for (const {card, item} of cards) {
+      const raster = item.source?.endsWith('.png');
+      const path = raster ? item.id : `${mode}/${item.id}`;
+      const [svg, png] = card.querySelectorAll('.files a');
+      svg.hidden = !!raster;
+      if (!raster) svg.href = `${path}.svg`;
+      png.href = `${path}.png`;
+      svg.setAttribute('aria-label', `Abrir SVG de ${item.title}`);
+      png.setAttribute('aria-label', `Abrir PNG de ${item.title}`);
+      card.querySelector('.preview').href = card.querySelector('img').src = raster ? png.href : svg.href;
+    }
+  }
+  for (const mode of ['papaya','light','dark']) {
+    const button = document.createElement('button');
+    button.textContent = mode[0].toUpperCase() + mode.slice(1);
+    button.value = mode;
+    button.style.setProperty('--swatch',palette[mode].background);
+    button.onclick = () => choose(mode);
+    $('#modes').append(button);
+  }
+  $('input').oninput = $('select').onchange = filter;
+  choose('papaya');
+  filter();
+</script>
+</html>

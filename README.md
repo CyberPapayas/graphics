@@ -1,0 +1,75 @@
+# CyberPapayas · Graphics
+
+Biblioteca de recursos gráficos editoriales y laboratorio de ondas. Los originales
+manuales viven en `assets/` y las recetas en `catalog.json`. `dist/` es desechable.
+Las galerías se abren como archivos locales, sin servidor ni IA.
+
+## Empezar
+
+Node.js 22.12+ (probado con Node 24), npm y un clon de `CyberPapayas/brand`.
+Por defecto, `brand/` y `graphics/` son carpetas hermanas. Si están separadas,
+define `$env:BRAND_DIR` con la ruta absoluta a `brand` antes de ejecutar los comandos.
+
+```powershell
+# Desde graphics, solo si falta instalar las herramientas de brand:
+npm.cmd --prefix ../brand ci
+
+npm.cmd run build
+Start-Process .\dist\library\index.html
+```
+
+Para buscar, escribe `wifi`, `señal`, `ondas`, `manual` o un ID. Pulsa una imagen
+para ampliarla y cambia de modo para ver el SVG o PNG correspondiente. Los enlaces
+abren el archivo en otra pestaña para guardarlo con «Guardar como» o copiar su ruta.
+El fondo de la galería simula el soporte: los trazos se exportan sobre transparencia.
+El filtro **Aprobados** muestra únicamente decisiones humanas registradas.
+
+## Explorar y seleccionar
+
+```powershell
+npm.cmd run explore -- 12
+Start-Process .\dist\lab\index.html
+```
+
+`explore` genera de 1 a 500 propuestas por lote. Cada ejecución sustituye solo
+`dist/lab/`. Ampliar la cantidad conserva las primeras recetas. Para conservar
+una propuesta, abre **Ficha**, copia el objeto a `catalog.json` y asigna un ID
+estable, un nombre y conceptos útiles. El estado inicial es `review`.
+Después de revisar tamaño móvil, significado y encuadre en la pieza real, cambia
+a `approved` solo con la aprobación del responsable de diseño. Repite `build`.
+
+`waves` usa `lines` (2–64), `amplitude` y `spread` (unidades del SVG),
+`cycles` (ciclos horizontales), `twist` (medias vueltas de la envolvente)
+y `phase` (desfase en radianes). Cambia un parámetro por vez para comparar.
+Los límites del generador son experimentales, no reglas de identidad.
+
+## Incorporar un original manual
+
+1. Guarda un archivo propio en `assets/`, por ejemplo `relevo.svg`. Usa el
+   `viewBox` de supergráficos de `brand` (`0 0 720 480`), título accesible
+   y `currentColor` en los atributos de tinta. Evita archivos vinculados.
+2. Copia la entrada `relevo` de `catalog.json`. Cambia `id`, `title`,
+   `concepts` y `source` (solo el nombre del archivo). No añadas `waves`.
+3. Ejecuta `npm run build`. También se acepta PNG manual 3:2: se comprueba el
+   formato y se copia sin alterar píxeles, tamaño ni tinta. En ese caso cambia
+   solo el fondo de previsualización y el único archivo disponible es PNG.
+
+## Qué se comprueba
+
+`npm test` prueba la repetición, las dos entradas manuales y casos de error.
+`npm run validate` requiere además Git y Beans; valida las tareas, ejecuta
+las pruebas y reconstruye la biblioteca. Un error de generación o auditoría
+detiene el proceso antes de reemplazar la galería anterior. Consulta
+`warnings.json` en cada salida para los avisos de revisión.
+
+`scripts/brand.mjs` es el único enlace de desarrollo con `brand` (probado con
+0.5.3, base `803303d`). El paquete publicado de activos no contiene sus herramientas.
+El adaptador reutiliza su resolución de tokens, su renderizador con Sharp y
+`svg-audit` a 320 y 720 px por modo. Los SVG se rasterizan al ancho de feed
+(1080 × 720 para un recurso 3:2). Los PNG originales no pasan por `svg-audit`.
+Para comparar bytes usa las mismas versiones de Node, `brand`, Sharp y plataforma.
+
+`brand` conserva la identidad y los supergráficos fundamentales; aquí se
+exploran y seleccionan recursos editoriales. El sitio compone las portadas
+4:5 y `production` captura el artículo. La revisión de un recurso aislado no
+sustituye la revisión de esa composición.
