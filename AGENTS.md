@@ -1,13 +1,15 @@
-# Trabajo en graphics
+# Working in graphics
 
-Responde en español. Lee `README.md`, `git status --short --branch` y
-`beans list -s in-progress` antes de editar. Usa Beans para registrar alcance y
-evidencia. Trabaja desde la raíz y conserva cambios de otras personas.
+Write agent instructions in English. Respond to the user in Spanish.
+Before editing, read `README.md` and run `git status --short --branch` and
+`beans list -s in-progress`. Use Beans to record the scope and verification
+results. Work from the repository root and preserve other contributors' changes.
 
-- Mantén los originales y las recetas en Git; genera la galería en `dist/`.
-- Antes de añadir herramientas revisa `scripts/brand.mjs` y los comandos existentes.
-  Automatiza lo repetible sin llamadas a modelos. Devuelve un resumen de fallos.
-- La selección artística es humana. No cambies `review` a `approved` por pasar
-  pruebas ni cambies la identidad en este repositorio.
-- Ejecuta `npm run validate`. Para cambios visibles revisa la galería en móvil y
-  escritorio y los tres modos. Commit, push y publicación requieren autorización.
+- Keep original assets and recipes in Git. Generate the gallery in `dist/`.
+- Check `scripts/brand.mjs` and existing commands before adding tools.
+  Automate repetitive work without model calls. Summarize failures.
+- Only change `review` to `approved` after explicit human design approval.
+  Passing tests is not approval. Brand identity changes belong in `brand`.
+- Run `npm run validate`. For visual changes, check the gallery on mobile and
+  desktop in all three color modes. Get explicit authorization before committing,
+  pushing, or publishing.
