@@ -4,11 +4,17 @@
   "private": true,
   "type": "module",
   "description": "Biblioteca y laboratorio de recursos gráficos de CyberPapayas.",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "explore": "node scripts/build.mjs --explore",
     "test": "node --test",
     "validate": "beans check && npm test && npm run build && git diff --check"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
   }
 }

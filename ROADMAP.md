@@ -7,11 +7,11 @@ El merge `ab6abe9` reunió los dos historiales. [HANDOFF.md](HANDOFF.md) contien
 - [x] Incorporar tres JPEG originales y sus fichas en [assets/photography](assets/photography). Las tres esperan revisión editorial.
 - [x] Asociar el [esquema fotográfico](schemas/photograph.schema.json) en VS Code. Su primera versión admite CC0 1.0 y CC BY 2.0.
 
-## Prioridad actual · Galería local (graphics-4q8a)
+## Galería local (graphics-4q8a)
 
-- [ ] Cargar las fichas durante el build y presentar 6 gráficos y 3 fotografías en la misma biblioteca local.
-- [ ] Mostrar crédito, licencia, fuente y estado. Mantener las fotos pendientes fuera del filtro Aprobados.
-- [ ] Probar archivos ausentes, IDs duplicados, fichas inválidas, búsqueda y apertura sin servidor. Revisar móvil y escritorio en los tres modos.
+- [x] Cargar las fichas durante el build y presentar 6 gráficos y 3 fotografías en la misma biblioteca local.
+- [x] Mostrar crédito, licencia, fuente y estado. Mantener las fotos pendientes fuera del filtro Aprobados.
+- [x] Probar archivos ausentes, IDs duplicados, fichas inválidas, búsqueda y apertura sin servidor. Revisar móvil y escritorio en los tres modos.
 
 ## Curaduría continua
 

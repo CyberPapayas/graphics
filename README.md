@@ -14,6 +14,9 @@ define `$env:BRAND_DIR` con la ruta absoluta a `brand` antes de ejecutar los com
 # Desde graphics, solo si falta instalar las herramientas de brand:
 npm.cmd --prefix ../brand ci
 
+# Desde graphics, instala el validador de fichas fotográficas:
+npm.cmd ci
+
 npm.cmd run build
 Start-Process .\dist\library\index.html
 ```
@@ -23,6 +26,12 @@ para ampliarla y cambia de modo para ver el SVG o PNG correspondiente. Los enlac
 abren el archivo en otra pestaña para guardarlo con «Guardar como» o copiar su ruta.
 El fondo de la galería simula el soporte: los trazos se exportan sobre transparencia.
 El filtro **Aprobados** muestra únicamente decisiones humanas registradas.
+
+Busca también por autor o sujeto fotográfico. Cada foto incluye el crédito
+seleccionable, enlaces a la fuente y licencia, y el JPEG original en todos los modos.
+Para añadir una foto, guarda juntos el JPEG y su ficha del mismo nombre en
+`assets/photography/<categoría>/`. El build comprueba el esquema, el ID,
+el formato, las dimensiones y el SHA-256. Las fotos bloqueadas quedan fuera de la salida.
 
 ## Explorar y seleccionar
 

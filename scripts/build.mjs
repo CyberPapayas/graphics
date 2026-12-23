@@ -1,4 +1,6 @@
-import { copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { addPhotos } from './photos.mjs';
+import { replaceGallery } from './replace.mjs';
 import { join } from 'node:path';
 import { explore, waves } from '../generators/waves.mjs';
 import * as brand from './brand.mjs';
@@ -50,6 +52,8 @@ async function build(items, dir, collection) {
   const errors = findings.filter(f => f.severity === 'error');
   if (errors.length) throw Error(`Auditoría: ${errors.length} errores. ${JSON.stringify(errors.slice(0, 3))}`);
 
+  const graphics = items.length;
+  if (collection === 'library') await addPhotos(items, dir);
   const catalog = { brand: brand.version, collection, palette: brand.palette, items };
   const json = JSON.stringify(catalog, null, 2);
   await writeFile(join(dir, 'catalog.json'), json + '\n');
@@ -61,7 +65,7 @@ async function build(items, dir, collection) {
     await copyFile(join(brand.assets, file), join(dir, file.split('/')[1]));
   }
   const total = vectors * modes.length;
-  console.log(`${items.length} recursos · ${total} SVG · ${total + items.length - vectors} PNG · ${findings.length} avisos`);
+  console.log(`${items.length} recursos · ${total} SVG · ${total + graphics - vectors} PNG · ${items.length - graphics} JPEG · ${findings.length} avisos`);
 }
 
 async function main() {
@@ -74,8 +78,7 @@ async function main() {
   const temp = await mkdtemp('dist/build-');
   try {
     await build(items, temp, collection);
-    await rm(destination, { recursive: true, force: true });
-    await rename(temp, destination);
+    await replaceGallery(temp, destination);
     console.log(`${destination}/index.html · brand ${brand.version}`);
   } finally {
     await rm(temp, { recursive: true, force: true });

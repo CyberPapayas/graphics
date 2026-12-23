@@ -1,6 +1,8 @@
 # Graphics · Retomar desde Windows
 
-**Siguiente tarea** · `graphics-4q8a` en Beans, integrar las fotos en la galería. Estado de referencia del código: `ab6abe9`. La integración de los dos historiales terminó y se publicó en main. La rama local de respaldo era `backup/local-original`.
+**Referencia histórica previa a la integración de fotos** · `graphics-4q8a` en Beans, integrar las fotos en la galería. Estado de referencia del código: `ab6abe9`. La integración de los dos historiales terminó y se publicó en main. La rama local de respaldo era `backup/local-original`.
+
+La tarea de galería está implementada. La biblioteca genera nueve recursos y valida las fichas contra su esquema, los originales y sus sumas de comprobación. La propuesta y los resultados de seis recursos que figuran debajo documentan el punto de partida. Para el trabajo pendiente, consulta ROADMAP.md.
 
 ## Inicio de sesión
 

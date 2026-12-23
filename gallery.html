@@ -27,6 +27,7 @@
   :focus-visible { outline:3px double currentColor; outline-offset:3px }
   #grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,325px),1fr)); gap:36px 22px; align-items:start }
   article { min-width:0 }
+  .credit { overflow-wrap:anywhere; user-select:all }
   .preview { display:block; background:var(--paper); border:1px solid var(--ink) }
   .preview img { display:block; aspect-ratio:3/2; width:100%; object-fit:contain }
   .meta { margin-top:12px; font-size:11px }
@@ -79,19 +80,40 @@
   style.setProperty('--orange', palette.papaya.background);
   $('#section').textContent = collection === 'lab' ? 'Laboratorio / Ondas' : 'Biblioteca gráfica';
   $('#version').textContent = `CyberPapayas / Brand ${brand}`;
+  if (collection === 'library') {
+    $('h1').textContent = 'Biblioteca editorial';
+    document.title = 'Biblioteca editorial · CyberPapayas';
+  }
   const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   const cards = items.map((item, i) => {
     const card = $('template').content.firstElementChild.cloneNode(true);
-    const type = item.source ? 'Manual' : 'Ondas';
+    const type = item.type === 'photo' ? 'Fotografía' : item.source ? 'Manual' : 'Ondas';
     card.querySelector('.meta span').textContent = `${item.id} / ${type}`;
     card.querySelector('.meta span:last-child').textContent = item.status === 'approved' ? 'Aprobado' : 'En revisión';
     card.querySelector('h2').textContent = item.title;
     card.querySelector('p').textContent = item.concepts.join(' · ');
     card.querySelector('pre').textContent = JSON.stringify(item, null, 2);
+    if (item.type === 'photo') {
+      card.querySelector('img').alt = item.alt;
+      const credit = document.createElement('p');
+      credit.className = 'credit';
+      credit.textContent = item.credit;
+      card.querySelector('.files').before(credit);
+      const [original, source] = card.querySelectorAll('.files a');
+      original.href = item.file;
+      original.textContent = 'JPEG original ↗';
+      source.href = item.source;
+      source.textContent = 'Fuente ↗';
+      const license = source.cloneNode();
+      license.href = item.rights.licenseUrl;
+      license.textContent = item.rights.license;
+      source.after(license);
+      card.querySelector('.preview').href = card.querySelector('img').src = item.file;
+    }
     card.querySelector('.preview').setAttribute('aria-label', `Ampliar ${item.title}`);
     if (i < 6) card.querySelector('img').loading = 'eager';
     $('#grid').append(card);
-    const keywords = normalize([item.id, type, item.title, ...item.concepts].join(' '));
+    const keywords = normalize([item.id, type, item.title, ...item.concepts, ...(item.subjects || []), item.author].join(' '));
     return { card, item, keywords };
   });
   function filter() {
@@ -109,6 +131,7 @@
     style.setProperty('--paper', palette[mode].background);
     for (const button of document.querySelectorAll('button')) button.setAttribute('aria-pressed', button.value === mode);
     for (const {card, item} of cards) {
+      if (item.type === 'photo') continue;
       const raster = item.source?.endsWith('.png');
       const path = raster ? item.id : `${mode}/${item.id}`;
       const [svg, png] = card.querySelectorAll('.files a');

@@ -42,6 +42,13 @@ export async function checkPng(file) {
   await image.stats();
 }
 
+export async function checkJpeg(bytes, dimensions) {
+  const { format, width, height } = await sharp(bytes).metadata();
+  if (format !== 'jpeg' || width !== dimensions.width || height !== dimensions.height) {
+    throw Error('Formato JPEG o dimensiones incorrectos');
+  }
+}
+
 export function audit(directory, mode) {
   const result = execFileSync(process.execPath, [
     join(root, 'tools/svg-audit/audit.mjs'), directory,
