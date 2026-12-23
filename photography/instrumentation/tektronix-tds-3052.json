@@ -1,0 +1,51 @@
+{
+  "id": "tektronix-tds-3052",
+  "file": "tektronix-tds-3052.jpg",
+  "title": "Mandos de un osciloscopio Tektronix",
+  "alt": "Panel con perillas, botones de escala, indicadores verdes y conectores para sondas.",
+  "use": "Ilustrar medición de señales en laboratorio. La foto no muestra la forma de onda.",
+  "subjects": [
+    "osciloscopio",
+    "instrumentación",
+    "controles",
+    "conectores"
+  ],
+  "concepts": [
+    "medición",
+    "señales",
+    "electrónica",
+    "laboratorio",
+    "diagnóstico"
+  ],
+  "modes": [
+    "dark-laboratory"
+  ],
+  "composition": {
+    "width": 1038,
+    "height": 1171,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.45
+    },
+    "textPlacement": "separate-panel",
+    "notes": "Preservar los rótulos y evitar ampliar a pantalla completa en formatos de alta resolución."
+  },
+  "source": "https://commons.wikimedia.org/wiki/File:Control_section_of_Tektronix_TDS_3052_oscilloscope.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Control_section_of_Tektronix_TDS_3052_oscilloscope.jpg",
+  "originalTitle": "Control section of Tektronix TDS 3052 oscilloscope.jpg",
+  "author": "Constant314",
+  "takenAt": "2011-01-20",
+  "credit": "Control section of Tektronix TDS 3052 oscilloscope.jpg — Constant314 / Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Control_section_of_Tektronix_TDS_3052_oscilloscope.jpg) · CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)",
+  "changes": "Archivo original sin modificaciones.",
+  "sha256": "ab6a8d7be0a49b18431f39326a19a37fdc047cfaaabde5bc95c62fdb23e84c06",
+  "rights": {
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attributionRequired": false,
+    "verifiedAt": "2026-12-23",
+    "evidence": "https://commons.wikimedia.org/w/index.php?oldid=1132661406",
+    "people": "none-visible",
+    "editorialStatus": "pending",
+    "notes": "Crédito de cortesía recomendado. Se permiten adaptaciones. Revisar usos promocionales y evitar sugerir respaldo de terceros."
+  }
+}
