@@ -8,18 +8,21 @@ Las galerías se abren como archivos locales, sin servidor ni IA.
 
 Node.js 22.12+ (probado con Node 24), npm y un clon de `CyberPapayas/brand`.
 Por defecto, `brand/` y `graphics/` son carpetas hermanas. Si están separadas,
-define `$env:BRAND_DIR` con la ruta absoluta a `brand` antes de ejecutar los comandos.
+exporta su ruta absoluta con `export BRAND_DIR="/ruta/a/brand"`.
+Ejecuta los comandos desde la raíz de `graphics` en Bash (en Windows, desde WSL).
 
-```powershell
+```bash
 # Desde graphics, solo si falta instalar las herramientas de brand:
-npm.cmd --prefix ../brand ci
+npm --prefix "${BRAND_DIR:-../brand}" ci
 
 # Desde graphics, instala el validador de fichas fotográficas:
-npm.cmd ci
+npm ci
 
-npm.cmd run build
-Start-Process .\dist\library\index.html
+npm run build
 ```
+
+Abre `dist/library/index.html` en el navegador. Si trabajas en la nube,
+puedes descargar la carpeta `dist/library/` completa y abrirla localmente.
 
 Para buscar, escribe `wifi`, `señal`, `ondas`, `manual` o un ID. Pulsa una imagen
 para ampliarla y cambia de modo para ver el SVG o PNG correspondiente. Los enlaces
@@ -29,16 +32,38 @@ El filtro **Aprobados** muestra únicamente decisiones humanas registradas.
 
 Busca también por autor o sujeto fotográfico. Cada foto incluye el crédito
 seleccionable, enlaces a la fuente y licencia, y el JPEG original en todos los modos.
+El [catálogo de fuentes fotográficas](photo-sources.json) indica dónde buscar por tema,
+qué licencias se pueden encontrar y cómo verificarlas en cada foto. Por ejemplo,
+para buscar instrumentación bajo CC0 con Node.js:
+
+```bash
+node -e '
+  const { sources } = require("./photo-sources.json");
+  for (const source of sources) {
+    if (source.licenses.includes("CC0-1.0") && source.topics.includes("instrumentación")) {
+      console.log(source.name, source.searchUrl);
+    }
+  }'
+```
+
+Confirma el permiso de modificación en la ficha individual. Registra la página
+en `source`, la descarga en `originalUrl`, la evidencia en `rights.evidence` y
+la fecha en `rights.verifiedAt`. Revisa los derechos de terceros para el uso
+previsto. Si el permiso queda pendiente, conserva solo la referencia. Documenta el
+crédito y los cambios reales, y usa `rights.editorialStatus: pending` hasta la
+revisión humana. [Ejemplo del IBM System/360](assets/photography/computing/ibm-system-360.json).
+
 Para añadir una foto, guarda juntos el JPEG y su ficha del mismo nombre en
 `assets/photography/<categoría>/`. El build comprueba el esquema, el ID,
 el formato, las dimensiones y el SHA-256. Las fotos bloqueadas quedan fuera de la salida.
 
 ## Explorar y seleccionar
 
-```powershell
-npm.cmd run explore -- 12
-Start-Process .\dist\lab\index.html
+```bash
+npm run explore -- 12
 ```
+
+Abre `dist/lab/index.html` para comparar las propuestas.
 
 `explore` genera de 1 a 500 propuestas por lote. Cada ejecución sustituye solo
 `dist/lab/`. Ampliar la cantidad conserva las primeras recetas. Para conservar

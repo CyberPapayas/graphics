@@ -6,14 +6,13 @@ La tarea de galería está implementada. La biblioteca genera nueve recursos y v
 
 ## Inicio de sesión
 
-La carpeta local es `C:\Users\fredy\workspace\CyberPapayas\graphics`. Las instrucciones vigentes están en [AGENTS.md](AGENTS.md) y los requisitos de Node, Beans y el clon hermano de brand en [README.md](README.md).
+Ejecuta estos comandos en Bash desde la raíz del repositorio. Las instrucciones vigentes están en [AGENTS.md](AGENTS.md) y los requisitos de Node, Beans y el clon hermano de brand en [README.md](README.md).
 
-```powershell
+```bash
 git status --short --branch
 beans list -s in-progress
 beans show graphics-4q8a
-npm.cmd run validate
-Start-Process .\dist\library\index.html
+npm run validate
 ```
 
 La última ejecución en Windows pasó dos pruebas y generó 6 recursos, 18 SVG, 18 PNG y cero avisos. Esa validación cubre la biblioteca gráfica existente. Los JPEG aún no aparecen. El laboratorio de ondas tiene una salida separada en `dist/lab/`.

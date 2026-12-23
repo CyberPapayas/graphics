@@ -1,0 +1,51 @@
+{
+  "sources": [
+    {
+      "id": "wikimedia-commons",
+      "name": "Wikimedia Commons",
+      "searchUrl": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image",
+      "topics": ["equipos", "instrumentación", "telecomunicaciones", "infraestructura"],
+      "licenses": ["CC0-1.0", "CC-BY-2.0"],
+      "exampleQueries": ["Tektronix TDS 3052", "fiber optic splice"],
+      "verification": "Abre la página del archivo, identifica al autor y confirma la licencia y su versión. Guarda el enlace permanente a la revisión consultada.",
+      "referenceUrl": "https://commons.wikimedia.org/wiki/Category:CC-BY-2.0"
+    },
+    {
+      "id": "smithsonian-open-access",
+      "name": "Smithsonian Open Access",
+      "searchUrl": "https://www.si.edu/openaccess",
+      "topics": ["instrumentación", "historia de la computación", "objetos técnicos"],
+      "licenses": ["CC0-1.0"],
+      "exampleQueries": ["oscilloscope", "telegraph receiver"],
+      "verification": "Comprueba que el distintivo CC0 se aplica a la imagen descargable. Los metadatos del objeto pueden tener permisos diferentes.",
+      "referenceUrl": "https://www.si.edu/openaccess/faq"
+    },
+    {
+      "id": "flickr-cc-by-2",
+      "name": "Flickr · colección CC BY 2.0",
+      "searchUrl": "https://www.flickr.com/creativecommons/by-2.0/",
+      "topics": ["escenas contemporáneas", "talleres", "infraestructura", "América Latina"],
+      "licenses": ["CC-BY-2.0"],
+      "exampleQueries": ["radio comunitaria Colombia"],
+      "verification": "Abre la foto y sigue su enlace de licencia para confirmar CC BY 2.0. Conserva el nombre de atribución indicado por el autor."
+    },
+    {
+      "id": "the-met-open-access",
+      "name": "The Met Open Access",
+      "searchUrl": "https://www.metmuseum.org/art/collection",
+      "topics": ["fotografía histórica", "cultura visual", "escenas de trabajo"],
+      "licenses": ["CC0-1.0"],
+      "exampleQueries": ["factory photograph", "printing photograph"],
+      "verification": "Comprueba el distintivo Open Access en la ficha de la obra y descarga la imagen incluida en el programa CC0.",
+      "referenceUrl": "https://www.metmuseum.org/hubs/open-access"
+    }
+  ],
+  "creditGuidance": {
+    "CC0-1.0": "Conserva el crédito por trazabilidad editorial. CC0 permite redistribuir el original y publicar adaptaciones, incluso comerciales, sin atribución obligatoria.",
+    "CC-BY-2.0": "Puedes redistribuir el original y publicar adaptaciones, incluso comerciales. En la publicación incluye autor, título si se proporcionó, fuente y enlace de licencia. Identifica la adaptación realizada."
+  },
+  "licenseUrls": {
+    "CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "CC-BY-2.0": "https://creativecommons.org/licenses/by/2.0/"
+  }
+}
