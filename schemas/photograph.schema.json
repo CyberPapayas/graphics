@@ -1,0 +1,296 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CyberPapayas · Fotografía editorial v1",
+  "type": "object",
+  "description": "Ficha junto al JPEG original. Describe el contenido visible por separado de las asociaciones editoriales.",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "file",
+    "title",
+    "alt",
+    "use",
+    "subjects",
+    "concepts",
+    "modes",
+    "composition",
+    "source",
+    "originalUrl",
+    "originalTitle",
+    "author",
+    "takenAt",
+    "credit",
+    "changes",
+    "sha256",
+    "rights"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Identificador estable, igual al nombre sin extensión"
+    },
+    "file": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.jpg$",
+      "description": "JPEG en el mismo directorio"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Título editorial"
+    },
+    "alt": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Descripción de lo visible. Ajustar al contexto de publicación."
+    },
+    "use": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Uso recomendado y límites de interpretación"
+    },
+    "subjects": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S",
+        "description": "Término de búsqueda"
+      },
+      "description": "Sujetos visibles en la toma"
+    },
+    "concepts": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S",
+        "description": "Término de búsqueda"
+      },
+      "description": "Conceptos asociados para MiniSearch, sin valor probatorio"
+    },
+    "modes": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "light-editorial",
+          "dark-laboratory",
+          "alert"
+        ]
+      },
+      "description": "Modos recomendados por la dirección de arte"
+    },
+    "composition": {
+      "type": "object",
+      "description": "Medidas originales y criterio editorial",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "focalPoint",
+        "textPlacement",
+        "notes"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "focalPoint": {
+          "type": "object",
+          "description": "Punto sugerido para image.crop en production, desde arriba a la izquierda",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y"
+          ],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Fracción horizontal"
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Fracción vertical"
+            }
+          }
+        },
+        "textPlacement": {
+          "description": "Zona sugerida para el titular. separate-panel reserva un módulo externo.",
+          "enum": [
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right",
+            "separate-panel"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Restricciones para reencuadres y superposiciones"
+        }
+      }
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://",
+      "description": "Página de la foto con licencia y autor",
+      "format": "uri"
+    },
+    "originalUrl": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://",
+      "description": "Descarga del original",
+      "format": "uri"
+    },
+    "originalTitle": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Título de la fuente"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Autor según la ficha original"
+    },
+    "takenAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "credit": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Crédito para publicación. Incluir la licencia y registrar ediciones posteriores."
+    },
+    "changes": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Transformaciones respecto del archivo descargado"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 del JPEG almacenado"
+    },
+    "rights": {
+      "type": "object",
+      "description": "Esta primera versión admite CC0 y CC BY 2.0. Revisar otros derechos por uso.",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "licenseUrl",
+        "attributionRequired",
+        "verifiedAt",
+        "evidence",
+        "people",
+        "editorialStatus",
+        "notes"
+      ],
+      "properties": {
+        "license": {
+          "enum": [
+            "CC0-1.0",
+            "CC-BY-2.0"
+          ]
+        },
+        "licenseUrl": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https://",
+          "description": "Texto de licencia o dedicación",
+          "format": "uri"
+        },
+        "attributionRequired": {
+          "type": "boolean"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https://",
+          "description": "Revisión permanente de la ficha consultada",
+          "format": "uri"
+        },
+        "people": {
+          "enum": [
+            "none-visible",
+            "review-required"
+          ]
+        },
+        "editorialStatus": {
+          "enum": [
+            "pending",
+            "approved",
+            "blocked"
+          ],
+          "description": "Aprobación del editor para selección automática. Pendiente por defecto.",
+          "default": "pending"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Condiciones y cautelas para el editor"
+        }
+      },
+      "if": {
+        "properties": {
+          "license": {
+            "const": "CC0-1.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "attributionRequired": {
+            "const": false
+          },
+          "licenseUrl": {
+            "const": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "attributionRequired": {
+            "const": true
+          },
+          "licenseUrl": {
+            "const": "https://creativecommons.org/licenses/by/2.0/"
+          }
+        }
+      }
+    }
+  }
+}

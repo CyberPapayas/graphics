@@ -1,0 +1,51 @@
+{
+  "id": "ibm-system-360",
+  "file": "ibm-system-360.jpg",
+  "title": "IBM System/360 en el Computer History Museum",
+  "alt": "Equipos grises con paneles rojos y azules y unidades de cinta con carretes visibles.",
+  "use": "Ilustrar historia de la computación y almacenamiento. No asociar el equipo con incidentes actuales.",
+  "subjects": [
+    "IBM System/360",
+    "mainframe",
+    "carretes",
+    "cinta magnética"
+  ],
+  "concepts": [
+    "computación histórica",
+    "almacenamiento",
+    "procesamiento de datos",
+    "archivo"
+  ],
+  "modes": [
+    "light-editorial",
+    "dark-laboratory"
+  ],
+  "composition": {
+    "width": 2816,
+    "height": 2112,
+    "focalPoint": {
+      "x": 0.58,
+      "y": 0.47
+    },
+    "textPlacement": "separate-panel",
+    "notes": "El encuadre original presenta los equipos invertidos. Revisar la orientación para la pieza y documentar cualquier rotación."
+  },
+  "source": "https://commons.wikimedia.org/wiki/File:IBM_System360_Mainframe.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/IBM_System360_Mainframe.jpg",
+  "originalTitle": "IBM System360 Mainframe.jpg",
+  "author": "Erik Pitti",
+  "takenAt": "2008-03-28",
+  "credit": "IBM System360 Mainframe.jpg — Erik Pitti / Wikimedia Commons (https://commons.wikimedia.org/wiki/File:IBM_System360_Mainframe.jpg) · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+  "changes": "Archivo original sin modificaciones.",
+  "sha256": "e5ade35ff3771297f33f4bb158a48709b3d2f7d27f22473f26588e0ce02d7002",
+  "rights": {
+    "license": "CC-BY-2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "attributionRequired": true,
+    "verifiedAt": "2026-12-23",
+    "evidence": "https://commons.wikimedia.org/w/index.php?oldid=1308295813",
+    "people": "none-visible",
+    "editorialStatus": "pending",
+    "notes": "Mantener crédito, fuente y licencia. Indicar las adaptaciones. Revisar usos promocionales y evitar sugerir respaldo de terceros."
+  }
+}

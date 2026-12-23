@@ -1,0 +1,20 @@
+# Banco fotográfico de CyberPapayas
+
+## Prioridad actual · Recopilar y documentar fotografías
+
+- [ ] Revisar las tres fichas de [brand](https://github.com/CyberPapayas/brand/blob/main/assets/editorial/catalog.json) sin romper las rutas que consume el sitio. Empezar por [Parkes](https://commons.wikimedia.org/wiki/File:Parkes_Radio_Telescope.jpg) y revisar las dos fotos de Apolo 11 según las [pautas de NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/).
+- [ ] Curar una primera selección para artículos reales sobre privacidad, comunicaciones, autenticación y cuidados digitales. Incluir escenas cotidianas y tecnología en América Latina junto con archivo científico, instrumentación e infraestructura.
+- [ ] Priorizar material propio con derechos claros, CC0, dominio público verificado para el uso previsto y CC BY. Buscar en Smithsonian Open Access, Wikimedia Commons y Openverse. Confirmar en la ficha original cada permiso antes de incorporar el archivo.
+- [ ] Registrar en JSON el ID, autor, título, fuente, licencia y versión, enlace y evidencia fechada, crédito, cambios, dimensiones, punto focal, espacio para texto, elementos visibles y conceptos ilustrativos. Distinguir hechos documentados de asociaciones temáticas.
+- [ ] Registrar por separado permisos para archivo y redistribución, publicación sin cambios, adaptaciones y promoción. Revisar personas identificables, contexto y restricciones de terceros. Guardar solo la referencia si los derechos siguen pendientes.
+- [ ] Conservar la fuente sin alterar cuando se permita y enlazar cada derivado con el original. Probar recortes 4:5 y 9:16, blanco y negro y titulares sin ocultar el foco. Registrar qué se modificó.
+
+## Criterio editorial propuesto
+
+Solo los usos aprobados entran en selección automática. Revisar NC según la finalidad concreta, SA según la licencia de la adaptación y ND antes de cualquier edición. No publicar adaptaciones ND sin permiso adicional. Una foto ilustrativa no acredita un incidente. Conservar crédito, fuente y condiciones en cada canal.
+
+## Después · Evaluar la búsqueda e integrarla con production
+
+- [x] Prueba exploratoria local con MiniSearch 7.3.0 sobre tres fichas. Las etiquetas añadidas recuperaron «señales» y «supervisión». «Pegasus» quedó sin resultados. El ensayo no mide afinidad visual ni valida escalabilidad.
+- [ ] Repetir con 100 fotografías distintas como meta de evaluación y consultas reales, incluidas búsquedas sin resultado válido. Medir relevancia de los cinco primeros resultados, latencia y cumplimiento de permisos.
+- [ ] Si el piloto funciona, añadir search_photos y get_photo al [MCP editorial](https://github.com/CyberPapayas/production/blob/main/scripts/editorial-mcp.mjs). Filtrar por permisos antes de ordenar. Devolver solo fichas breves y resolver source, crop y credit para la pieza elegida. Evitar reconocimiento visual en cada búsqueda.

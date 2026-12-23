@@ -1,0 +1,10 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "/assets/photography/**/*.json"
+      ],
+      "url": "./schemas/photograph.schema.json"
+    }
+  ]
+}

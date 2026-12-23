@@ -1,0 +1,51 @@
+{
+  "id": "fiber-optical-cable",
+  "file": "fiber-optical-cable.jpg",
+  "title": "Luz en fibras ópticas",
+  "alt": "Un haz de fibras azules se abre en abanico desde un punto blanco en la esquina inferior izquierda.",
+  "use": "Ilustrar comunicaciones ópticas. No representa tráfico de una red concreta.",
+  "subjects": [
+    "fibra óptica",
+    "luz",
+    "filamentos"
+  ],
+  "concepts": [
+    "redes",
+    "transmisión",
+    "señales",
+    "telecomunicaciones",
+    "conectividad"
+  ],
+  "modes": [
+    "light-editorial",
+    "dark-laboratory"
+  ],
+  "composition": {
+    "width": 1920,
+    "height": 1280,
+    "focalPoint": {
+      "x": 0.29,
+      "y": 0.64
+    },
+    "textPlacement": "separate-panel",
+    "notes": "Conservar el origen del haz y parte de la apertura. Evitar texto sobre los puntos de luz."
+  },
+  "source": "https://commons.wikimedia.org/wiki/File:Fiber_Optical_Cable.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Fiber_Optical_Cable.jpg",
+  "originalTitle": "Fiber Optical Cable.jpg",
+  "author": "Bquast",
+  "takenAt": "2017-09-15",
+  "credit": "Fiber Optical Cable.jpg — Bquast / Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Fiber_Optical_Cable.jpg) · CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)",
+  "changes": "Archivo original sin modificaciones.",
+  "sha256": "1fbe45b1a80aadb4cb45ec55ddac8460f9936beb7ba50c04462228f3e3a4fac1",
+  "rights": {
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attributionRequired": false,
+    "verifiedAt": "2026-12-23",
+    "evidence": "https://commons.wikimedia.org/w/index.php?oldid=1237776684",
+    "people": "none-visible",
+    "editorialStatus": "pending",
+    "notes": "Crédito de cortesía recomendado. Se permiten adaptaciones. Revisar usos promocionales y evitar sugerir respaldo de terceros."
+  }
+}
